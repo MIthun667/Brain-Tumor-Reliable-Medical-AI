@@ -1,0 +1,18 @@
+inherits: ../default.yaml
+experiment:
+  name: resnet50_uncertainty
+model:
+  name: resnet50
+  source: torchvision
+  pretrained: false
+  head_type: mlp_v2
+  dropout_rate_head: 0.5
+training:
+  criterion: weighted_bce
+evaluation:
+  threshold_selection: val_optimized
+  calibration_method: temperature
+  mc_dropout_enabled: true
+  mc_dropout_passes: 30
+augmentation:
+  profile: strong_medical_safe

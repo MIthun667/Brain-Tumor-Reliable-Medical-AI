@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_efficientnet_b0_combined
+model:
+  name: efficientnet_b0

@@ -1,0 +1,61 @@
+# Foundation configuration for Brain Tumor Framework
+experiment:
+  name: default_run
+  output_root: outputs/experiments
+  task: binary_tumor_classification
+  save_figures_as_pdf: true
+
+data:
+  data_root: /home/mithon-hossain/projects/Dataset
+  manifest_path: outputs/manifests/manifest.csv
+  split_dir: outputs/splits
+  group_strategy: auto  # auto, filename, parent_dir, image_unique
+  image_size: 224
+  channels: 3
+  normalization: imagenet  # imagenet, dataset
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  modality: combined  # combined, MRI, CT
+  num_workers: 4
+  pin_memory: true
+  batch_size: 32
+
+augmentation:
+  profile: moderate  # light, moderate, strong_medical_safe
+
+model:
+  name: resnet50
+  source: torchvision
+  pretrained: false
+  head_type: mlp_v1  # mlp_v1, mlp_v2
+  dropout_rate_head: 0.3
+  dropout_rate_backbone: 0.0
+  hidden_dim: 512
+
+training:
+  epochs: 20
+  device: cuda
+  seed: 1
+  seeds: [1, 2, 3, 4, 5]
+  mixed_precision: true
+  early_stopping_patience: 5
+  monitor: f1
+  monitor_mode: max
+  criterion: bce  # bce, weighted_bce, focal
+  optimizer: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  scheduler: cosine
+
+evaluation:
+  threshold_selection: fixed  # fixed, val_optimized
+  threshold_metric: f1
+  num_calibration_bins: 15
+  calibration_method: none  # none, temperature
+  mc_dropout_enabled: false
+  mc_dropout_passes: 30
+
+interpretability:
+  enabled: true
+  methods: ["gradcam", "saliency"]

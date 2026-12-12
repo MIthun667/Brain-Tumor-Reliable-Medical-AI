@@ -1,0 +1,13 @@
+inherits: ../default.yaml
+experiment:
+  name: resnet50_baseline
+model:
+  name: resnet50
+  source: torchvision
+  pretrained: false
+  head_type: mlp_v1
+  dropout_rate_head: 0.3
+evaluation:
+  threshold_selection: fixed
+  calibration_method: none
+  mc_dropout_enabled: false

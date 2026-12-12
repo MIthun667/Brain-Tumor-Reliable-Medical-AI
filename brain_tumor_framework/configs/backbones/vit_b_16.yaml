@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_vit_b_16_combined
+model:
+  name: vit_b_16

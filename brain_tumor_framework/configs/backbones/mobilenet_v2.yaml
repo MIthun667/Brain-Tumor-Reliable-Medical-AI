@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_mobilenet_v2_combined
+model:
+  name: mobilenet_v2

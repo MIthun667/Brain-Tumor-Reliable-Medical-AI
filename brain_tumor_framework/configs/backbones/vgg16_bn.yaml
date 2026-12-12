@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_vgg16_bn_combined
+model:
+  name: vgg16_bn

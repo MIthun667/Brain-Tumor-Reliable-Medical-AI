@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_densenet121_combined
+model:
+  name: densenet121

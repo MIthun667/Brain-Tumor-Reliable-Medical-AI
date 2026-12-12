@@ -1,0 +1,5 @@
+inherits: ../default.yaml
+experiment:
+  name: baseline_resnet50_combined
+model:
+  name: resnet50
